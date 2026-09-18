@@ -30,6 +30,9 @@ buffer_pct: 0.10
 # and refuse their own start. Only the OS's paging is used; out-of-band
 # processes lose performance, never correctness, and nothing is evicted.
 # Off (the default) refuses a physical shortfall cleanly, with an alert.
+# It clears the card before the start and cannot keep it clear during one:
+# on a shared desktop, also pin vLLM's KV cache (see COLOAD_VLLM_EXTRA_ARGS
+# in .env.example), or memory paging back in mid-start shrinks the cache.
 # make_room: true
 
 idle_ttl_seconds: 900       # stop a backend after this long idle (0 disables)

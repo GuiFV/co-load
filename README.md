@@ -195,6 +195,18 @@ What to change, and why:
   never correctness, and nothing is evicted. Off, a physical shortfall is
   refused cleanly (503 plus an alert) instead of starting an engine that is
   bound to fail. Pairs naturally with `reserve_gb`.
+
+  What it cannot do is hold the room open. vLLM takes its first measurement
+  as it starts, then spends minutes reading weights before it profiles, and
+  it assumes no other process changes its usage in between. Paged-out
+  desktop memory that pages back in during that window is booked as vLLM's
+  own overhead (the "non-torch" figure in its log) and comes straight out of
+  the KV cache, so the engine can fail its start with plenty of card free.
+  On a card shared with a desktop, pin the cache instead: add
+  `--kv-cache-memory-bytes` to `COLOAD_VLLM_EXTRA_ARGS`, which skips the
+  profiling entirely. Take the value from the `Available KV cache memory`
+  line of a start on a quiet card, and the footprint stays exactly what it
+  was.
 - **`idle_ttl_seconds`** (default `900`): lower frees VRAM sooner but means
   more cold starts; `0` disables idle-stop entirely.
 - **`log.path`** (default `.coload/coload.log`): the gateway's own record of
