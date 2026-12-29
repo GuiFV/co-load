@@ -301,10 +301,10 @@ spine) -> `gateway` (admission point) -> `runtime` (composition root) -> `cli`.
 **coload is source-available, not OSI open source.**
 
 - Public license: [PolyForm Small Business 1.0.0](LICENSE), **free for
-  everyone**: individuals, research, education, nonprofits, government, and
-  companies with fewer than 100 people **and** under 1,000,000 USD (2019,
-  inflation-adjusted) annual revenue.
-- **Commercial licensing:** companies over that threshold need a separate
+  individuals, and for organizations of any kind** (including nonprofits,
+  schools and government bodies) with fewer than 100 people **and** under
+  1,000,000 USD (2019, inflation-adjusted) annual revenue.
+- **Commercial licensing:** organizations over either limit need a separate
   license. Contact <guilhermeviotti@gmail.com>.
 - **Forks and derivatives** inherit these same terms automatically: a fork
   stays free for the same audience, and commercial use above the threshold
